@@ -13,6 +13,25 @@ npm run dev
 
 Open http://localhost:3000. `npm run typecheck`, `npm run lint`, and `npm run build` verify the project.
 
+## Run with Docker
+
+Requires Docker with the Compose plugin. From the repository root:
+
+```sh
+docker compose up --build -d
+```
+
+Open http://localhost:3000. To use a different host port, run `PORT=8080 docker compose up --build -d` and open http://localhost:8080. Stop and remove the container with `docker compose down`.
+
+Alternatively, build and run the image directly:
+
+```sh
+docker build -t hrfoss .
+docker run --rm -p 3000:3000 hrfoss
+```
+
+The image runs the Next.js standalone server as a non-root user. It does not provision a database or authentication. Sample task changes remain in each browser's localStorage, not in the container.
+
 ## Current scope
 
 - Responsive Persian RTL dashboard, local Vazirmatn font, sample project summaries and activity chart.
